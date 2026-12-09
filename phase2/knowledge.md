@@ -266,7 +266,14 @@ A: About every 2 to 4 weeks in regular use, and more often in dusty areas.
 
 **Q: Should I leave appliances on standby?**
 A: Unplug or switch off at the socket for appliances you won't use for a while, such as when you travel. It saves a little power and lowers the risk.
+**Q: Can I put steel utensils or foil in a microwave?**
+A: No. Metal such as foil, steel bowls, or plates with a metal rim can cause sparks and damage the oven. Use microwave-safe glass or ceramic. Use a metal rack only if your manual says it came with that oven.
 
+**Q: Is it safe to leave the geyser on all day?**
+A: It is better to switch it off once the water is hot and whenever nobody needs it. A working thermostat stops the heating, but a faulty one can let the water overheat, so keep the thermostat and safety valve working and get the geyser checked regularly.
+
+**Q: How do I descale an electric kettle?**
+A: Unplug it, fill it with equal parts water and white vinegar, boil once, let it stand for 15 to 20 minutes, then rinse well and boil plain water once or twice. Never put the base in water.
 **Q: How do I find my model number?**
 A: Look for a sticker or plate at the back or side of the appliance, inside the door, or in the manual or warranty card.
 

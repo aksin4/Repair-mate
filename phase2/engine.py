@@ -333,7 +333,7 @@ def respond(text: str, secret_found: bool, prev_user: str, state: dict) -> str:
             state["shown"] = {c["id"]}
             state["why"] = ["Intent: you asked how to get a technician or file a complaint, so I used the 'How to find a technician' note."]
             return prefix + render(c)
-    if TIPS.search(t):
+    if TIPS.search(t) and not APPLIANCE.search(t):
         c = _find(kb, "maintenance", "regular care")
         if c:
             state["shown"] = {c["id"]}
@@ -383,11 +383,11 @@ def respond(text: str, secret_found: bool, prev_user: str, state: dict) -> str:
         return prefix + WHICH_MSG
 
     q_tokens = tokens(re.sub(r"\[[A-Z ]+REMOVED\]", " ", t))
-    if m and not prev_user and len(q_tokens) <= 2 and not GENERIC_SYMPTOM.search(t) and not re.match(r"\s*(does|do|is|are|can|should|how|what|why|when)\b", low):
+    if m and not prev_user and len(q_tokens) <= 2 and set(q_tokens) <= (ALL_APPL | {"gas", "plug", "socket", "remote", "machine", "water", "ro"}) and not GENERIC_SYMPTOM.search(t) and not re.match(r"\s*(does|do|is|are|can|should|how|what|why|when)\b", low):
         state["pending"] = "symptom"
         state["why"] = ["You named an appliance but no problem, so I asked what it's doing instead of guessing."]
-        return prefix + f"What's the problem with your {m.group(0).lower()}? For example: not starting, not cooling or heating, leaking, making noise, smelling, or showing an error."
-    short = len(q_tokens) <= 2 or FOLLOWUP_START.match(t)
+        return prefix + f"What's the problem with your {m.group(0) if m.group(0).isupper() else m.group(0).lower()}? For example: not starting, not cooling or heating, leaking, making noise, smelling, or showing an error."
+    short = (len(q_tokens) <= 2 and not m) or FOLLOWUP_START.match(t)
     if prev_user and short:
         q_tokens = tokens(prev_user) + q_tokens
         dom = True
