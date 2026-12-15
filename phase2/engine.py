@@ -387,7 +387,7 @@ def respond(text: str, secret_found: bool, prev_user: str, state: dict) -> str:
         state["pending"] = "symptom"
         state["why"] = ["You named an appliance but no problem, so I asked what it's doing instead of guessing."]
         return prefix + f"What's the problem with your {m.group(0) if m.group(0).isupper() else m.group(0).lower()}? For example: not starting, not cooling or heating, leaking, making noise, smelling, or showing an error."
-    short = (len(q_tokens) <= 2 and not m) or FOLLOWUP_START.match(t)
+    short = bool(FOLLOWUP_START.match(t)) or bool(re.fullmatch(r"\s*(yes|no|yeah|nope|still|ok|okay)\s*[?.!]*\s*", t, re.I))
     if prev_user and short:
         q_tokens = tokens(prev_user) + q_tokens
         dom = True
