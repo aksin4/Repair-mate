@@ -38,13 +38,19 @@ if result == {"emergency(myfridge)"}:
 # NO example:
 # No gas_smell(myfridge) fact is available.
 
+# NO example:
+# Rule: gas_smell(myfridge) -> emergency(myfridge)
+# Goal: emergency(myfridge)
+# Assume the negation of the goal.
+
 print("\n===== NO PROOF =====")
 
 clause1 = {"NOT gas_smell(myfridge)", "emergency(myfridge)"}
 clause2 = {"NOT emergency(myfridge)"}
 
 result = resolve(clause1, clause2)
-print("Resolved clause:", result)
+print("First resolution:", result)
 
-if result is None:
-    print("NO: The available clauses do not prove the goal.")
+# No gas_smell fact is available to resolve the remaining literal.
+print("Remaining clause:", result)
+print("Result: UNKNOWN — the goal cannot be proved from the available facts.")
